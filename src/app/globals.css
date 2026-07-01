@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #05afaf;
+  --color-brand-dark: #049898;
+  --color-disabled: #d2d7dc;
+  --color-border: #edf0f3;
+  --color-canvas: #f4f7f9;
+  --color-row-hover: #f7fafa;
+  --color-ink: #1e2d3d;
+  --color-ink-subtle: #6b7280;
+  --color-ink-muted: #9ca3af;
+  --color-error: #f87171;
+  --color-error-surface: #fff3f3;
+  --color-error-glow: #fca5a5;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.45;
+}
+
+@theme {
+  --color-skeleton-shine: #e8ecef;
+  --shadow-brand: 0 4px 14px rgba(5, 175, 175, 0.3);
+  --animate-shimmer: shimmer 1.6s infinite linear;
+  --animate-slide-up: slide-up 0.35s ease both;
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .skeleton-pulse {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-disabled) 0%,
+      var(--color-skeleton-shine) 50%,
+      var(--color-disabled) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite linear;
+  }
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
